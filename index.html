@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEPT. — Peptides, dialed in.</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111;
+    --paper:#F4F1EA;
+    --yellow:#FFE600;
+    --orange:#FF6A3D;
+    --blue:#2B3FFF;
+    --copper:#C2693A;
+    --muted:#777;
+    --rule:2px solid var(--ink);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .display{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.04em;line-height:.88}
+  .container{max-width:1360px;margin:0 auto;padding:0 40px}
+  .rule-t{border-top:var(--rule)}
+  .rule-b{border-bottom:var(--rule)}
+
+  /* ============ NAV ============ */
+  nav.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:var(--rule)}
+  nav.top .row{display:flex;align-items:center;justify-content:space-between;padding:18px 40px}
+  nav.top .mark{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.06em;font-size:26px;line-height:1}
+  nav.top .mark .dot{display:inline-block;width:.22em;height:.22em;background:currentColor;vertical-align:.08em;margin-left:.04em}
+  nav.top ul{display:flex;gap:28px;list-style:none}
+  nav.top ul a{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  nav.top .cta{border:var(--rule);padding:10px 16px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper)}
+  nav.top .ticker{background:var(--yellow);border-bottom:var(--rule);overflow:hidden;white-space:nowrap}
+  nav.top .ticker .t{display:inline-block;padding:8px 0;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;animation:scroll 30s linear infinite}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ============ HERO ============ */
+  .hero{background:var(--yellow);border-bottom:var(--rule);position:relative;overflow:hidden}
+  .hero .inner{max-width:1360px;margin:0 auto;padding:80px 40px 60px;display:grid;grid-template-columns:1.3fr .9fr;gap:40px;align-items:end}
+  .hero h1{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.06em;line-height:.82;font-size:clamp(64px,11vw,180px);margin:24px 0}
+  .hero h1 .dot{display:inline-block;width:.22em;height:.22em;background:currentColor;vertical-align:.08em}
+  .hero .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border-top:var(--rule);border-bottom:var(--rule);padding:10px 0;display:flex;justify-content:space-between}
+  .hero .lede{max-width:46ch;font-size:18px;line-height:1.45;margin-top:20px;font-weight:500}
+  .hero .ctas{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+  .btn{padding:16px 22px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:var(--rule);cursor:pointer}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.ghost{background:transparent}
+  .hero .card{border:var(--rule);background:var(--paper);padding:24px;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+  .hero .card .big{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:220px;line-height:.78;letter-spacing:-.06em}
+  .hero .card .tape{position:absolute;top:-12px;left:24px;width:140px;height:26px;background:var(--ink);color:var(--yellow);font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;transform:rotate(-2deg)}
+
+  /* ============ MARQUEE BAR ============ */
+  .bar{background:var(--ink);color:var(--paper);padding:14px 0;border-bottom:var(--rule);overflow:hidden;white-space:nowrap}
+  .bar span{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:0 24px}
+  .bar span::before{content:"★";margin-right:24px;color:var(--yellow)}
+
+  /* ============ THE STACK ============ */
+  section{padding:100px 0;border-bottom:var(--rule)}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+  .section-head h2{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.03em;font-size:clamp(40px,6vw,84px);line-height:.9;max-width:14ch}
+  .section-head .meta{text-align:right}
+  .section-head .meta .mono{display:block;color:var(--muted)}
+  .section-head .meta .count{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:72px;line-height:.9;letter-spacing:-.04em}
+
+  .stack{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:var(--rule);border-left:var(--rule)}
+  .sku{border-right:var(--rule);border-bottom:var(--rule);padding:28px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .sku .label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+  .sku .num{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:170px;line-height:.78;letter-spacing:-.06em;margin:-8px 0}
+  .sku .name{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:32px;letter-spacing:-.02em}
+  .sku .price{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+  .sku .benefit{font-size:13px;line-height:1.45;margin-top:6px;max-width:24ch}
+  .sku.yellow{background:var(--yellow)}
+  .sku.blue{background:var(--blue);color:var(--paper)}
+  .sku.orange{background:var(--orange)}
+  .sku.copper{background:var(--copper);color:var(--paper)}
+
+  /* ============ HOW IT WORKS ============ */
+  .how{background:var(--paper)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:var(--rule);border-left:var(--rule)}
+  .step{border-right:var(--rule);border-bottom:var(--rule);padding:40px 32px;min-height:320px}
+  .step .n{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:140px;line-height:.8;letter-spacing:-.05em}
+  .step h3{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:26px;margin:16px 0 8px;letter-spacing:-.02em}
+  .step p{font-size:14px;max-width:30ch;color:#222}
+
+  /* ============ CREDIBILITY ============ */
+  .proof{background:var(--ink);color:var(--paper)}
+  .proof h2{color:var(--yellow)}
+  .claims{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .claim{border:2px solid var(--paper);padding:28px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+  .claim .q{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em;line-height:1.1}
+  .claim .cite{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-top:16px}
+  .claim sup{color:var(--yellow);margin-left:2px}
+
+  /* ============ FOOTNOTES ============ */
+  .notes{background:var(--paper);padding:60px 0}
+  .notes .container{display:grid;grid-template-columns:1fr 2fr;gap:40px}
+  .notes h3{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:28px;letter-spacing:-.02em}
+  .notes ol{list-style:none;counter-reset:n;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.02em}
+  .notes ol li{counter-increment:n;padding:10px 0;border-top:1px solid var(--ink);display:grid;grid-template-columns:40px 1fr auto;gap:12px}
+  .notes ol li::before{content:"[" counter(n,decimal-leading-zero) "]"}
+  .notes ol li a{text-decoration:underline}
+
+  /* ============ FOUNDER NOTE ============ */
+  .founder{background:var(--yellow)}
+  .founder .container{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start}
+  .founder h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(36px,5vw,64px);letter-spacing:-.03em;line-height:.9}
+  .founder p{font-size:17px;line-height:1.6;max-width:58ch;margin-bottom:16px}
+  .founder .sig{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;margin-top:12px}
+
+  /* ============ WAITLIST ============ */
+  .waitlist{background:var(--ink);color:var(--paper)}
+  .waitlist .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .waitlist h2{color:var(--yellow);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(48px,7vw,96px);letter-spacing:-.04em;line-height:.88}
+  .waitlist p{font-size:16px;max-width:46ch;margin-top:20px;color:#ccc}
+  .form{border:2px solid var(--paper);padding:28px}
+  .form label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);display:block;margin-bottom:8px}
+  .form input{width:100%;background:transparent;border:none;border-bottom:2px solid var(--paper);padding:14px 0;font-family:"Space Grotesk",sans-serif;font-size:22px;color:var(--paper);outline:none}
+  .form .btn{margin-top:24px;width:100%;background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+  .form .fine{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;color:#999;margin-top:12px}
+
+  /* ============ FAQ ============ */
+  .faq .container{max-width:900px}
+  .faq details{border-top:var(--rule);padding:22px 0}
+  .faq details:last-of-type{border-bottom:var(--rule)}
+  .faq summary{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:24px;letter-spacing:-.015em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .faq summary::after{content:"+";font-size:32px;font-weight:500}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin-top:12px;max-width:70ch;font-size:15px}
+
+  /* ============ FOOTER ============ */
+  footer.site{background:var(--paper);padding:80px 0 40px;border-top:var(--rule)}
+  footer.site .container{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;align-items:start}
+  footer.site .big{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(60px,10vw,160px);line-height:.78;letter-spacing:-.06em}
+  footer.site .big .dot{display:inline-block;width:.22em;height:.22em;background:currentColor;vertical-align:.08em}
+  footer.site h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;color:var(--muted)}
+  footer.site ul{list-style:none}
+  footer.site li{padding:4px 0;font-size:14px}
+  footer.site .legal{margin-top:60px;padding-top:20px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  @media (max-width:960px){
+    .hero .inner{grid-template-columns:1fr}
+    .stack,.steps,.claims{grid-template-columns:1fr 1fr}
+    .founder .container,.waitlist .container,.notes .container,footer.site .container{grid-template-columns:1fr}
+    nav.top ul{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TICKER ============ -->
+<div style="background:var(--yellow);border-bottom:var(--rule);overflow:hidden;white-space:nowrap">
+  <div class="mono" style="display:inline-block;padding:8px 0">
+    &nbsp;&nbsp;★&nbsp;&nbsp;BATCH 0042 NOW SHIPPING&nbsp;&nbsp;★&nbsp;&nbsp;COAS PUBLIC BY DEFAULT&nbsp;&nbsp;★&nbsp;&nbsp;NO AMAZON. NO WELLNESS-CORE. NO BS.&nbsp;&nbsp;★&nbsp;&nbsp;FREE U.S. SHIPPING OVER $60&nbsp;&nbsp;★&nbsp;&nbsp;BATCH 0042 NOW SHIPPING&nbsp;&nbsp;★&nbsp;&nbsp;COAS PUBLIC BY DEFAULT&nbsp;&nbsp;★&nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<nav class="top">
+  <div class="row">
+    <a href="#" class="mark">PEPT<span class="dot"></span></a>
+    <ul>
+      <li><a href="#stack">THE STACK</a></li>
+      <li><a href="#how">HOW IT WORKS</a></li>
+      <li><a href="#proof">THE SCIENCE</a></li>
+      <li><a href="#journal">JOURNAL</a></li>
+    </ul>
+    <a href="#waitlist" class="cta">JOIN THE WAITLIST</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="inner">
+    <div>
+      <div class="eyebrow">
+        <span>BATCH&nbsp;0042</span>
+        <span>EST. 2026 · MADE IN UT</span>
+        <span>04 SKUs</span>
+      </div>
+      <h1>PEPT<span class="dot"></span></h1>
+      <p class="lede">Peptides, dialed in. Four SKUs, one stack, zero wellness-core. Formulated for people who read the papers — packaged for people who live in the real world.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#waitlist">JOIN THE WAITLIST →</a>
+        <a class="btn ghost" href="#stack">SEE THE STACK</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tape">LOT 0042 · 04.2026</div>
+      <div class="mono">DOSE</div>
+      <div class="big">5<span style="font-size:60px">g</span></div>
+      <div class="mono">HYDROLYZED COLLAGEN<br>ORAL · 30 DAYS</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CREDENTIAL BAR ============ -->
+<div class="bar">
+  <span>THIRD-PARTY TESTED</span>
+  <span>COAs PUBLIC</span>
+  <span>DSHEA COMPLIANT</span>
+  <span>NO PROPRIETARY BLENDS</span>
+  <span>MADE IN THE USA</span>
+  <span>CGMP CERTIFIED</span>
+  <span>VEGAN WHERE POSSIBLE</span>
+  <span>30-DAY REFUND</span>
+</div>
+
+<!-- ============ THE STACK ============ -->
+<section id="stack">
+  <div class="container">
+    <div class="section-head">
+      <h2>The stack. Four SKUs. One routine.</h2>
+      <div class="meta">
+        <span class="mono">/SECTION · 01</span>
+        <div class="count">04</div>
+        <span class="mono">PRODUCTS</span>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="stack">
+
+      <div class="sku yellow">
+        <div class="label"><span>RECOVERY</span><span>05</span></div>
+        <div>
+          <div class="num">5<span style="font-size:60px">g</span></div>
+          <div class="name">Recovery</div>
+          <div class="price">$38 · 30 DAYS</div>
+          <div class="benefit">Hydrolyzed collagen peptides + glycine. The gateway SKU your tendons asked for.</div>
+        </div>
+        <div class="label"><span>ORAL</span><span>★ POPULAR</span></div>
+      </div>
+
+      <div class="sku blue">
+        <div class="label"><span>SLEEP</span><span>02</span></div>
+        <div>
+          <div class="num">2<span style="font-size:60px">g</span></div>
+          <div class="name">Sleep</div>
+          <div class="price">$44 · 30 DAYS</div>
+          <div class="benefit">Glycine, apigenin, magnesium peptide chelate. The Huberman stack, without the marketing.</div>
+        </div>
+        <div class="label"><span>ORAL</span><span>NEW</span></div>
+      </div>
+
+      <div class="sku orange">
+        <div class="label"><span>GUT</span><span>03</span></div>
+        <div>
+          <div class="num">3<span style="font-size:60px">g</span></div>
+          <div class="name">Gut</div>
+          <div class="price">$58 · 30 DAYS</div>
+          <div class="benefit">L-glutamine + zinc-carnosine. The BPC-adjacent play, fully DSHEA compliant.</div>
+        </div>
+        <div class="label"><span>ORAL</span><span>PREMIUM</span></div>
+      </div>
+
+      <div class="sku copper">
+        <div class="label"><span>SKIN</span><span>01</span></div>
+        <div>
+          <div class="num" style="font-size:110px;line-height:.85">GHK<br>Cu</div>
+          <div class="name">Skin</div>
+          <div class="price">$72 · 30 ML</div>
+          <div class="benefit">Copper tripeptide-1 serum. The only peptide you put on, not in.</div>
+        </div>
+        <div class="label"><span>TOPICAL</span><span>PREMIUM</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" class="how">
+  <div class="container">
+    <div class="section-head">
+      <h2>How it actually works.</h2>
+      <div class="meta">
+        <span class="mono">/SECTION · 02</span>
+        <div class="count">03</div>
+        <span class="mono">STEPS</span>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Pick your stack.</h3>
+        <p>Start with Recovery. Add Sleep and Gut as you go. Every SKU is designed to combine — no conflicting ingredients, no proprietary blends.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Dose the number on the tin.</h3>
+        <p>One scoop. Every morning. No loading phases, no stacking calculators, no 14-capsule routines. The number on the front is the dose. That's the whole trick.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Read the footnotes.</h3>
+        <p>Every claim on this site has a number next to it. Every number links to a real, peer-reviewed study. If we can't cite it, we don't say it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDIBILITY ============ -->
+<section id="proof" class="proof">
+  <div class="container">
+    <div class="section-head">
+      <h2>We footnote everything.</h2>
+      <div class="meta">
+        <span class="mono" style="color:var(--yellow)">/SECTION · 03</span>
+        <div class="count" style="color:var(--yellow)">12+</div>
+        <span class="mono" style="color:var(--yellow)">CITATIONS</span>
+      </div>
+    </div>
+    <div class="claims">
+      <div class="claim">
+        <div class="q">Hydrolyzed collagen at 5g/day shows measurable joint-pain reduction in 12 weeks.<sup>01</sup></div>
+        <div class="cite">Clark et al. · Current Med Research · 2008</div>
+      </div>
+      <div class="claim">
+        <div class="q">Glycine 3g at bedtime improves subjective sleep quality and next-day alertness.<sup>02</sup></div>
+        <div class="cite">Bannai & Kawai · Sleep & Biol Rhythms · 2012</div>
+      </div>
+      <div class="claim">
+        <div class="q">Topical GHK-Cu 0.1% increases collagen synthesis and reduces visible photoaging.<sup>03</sup></div>
+        <div class="cite">Pickart et al. · BioMed Research Intl · 2015</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTNOTES ============ -->
+<div class="notes">
+  <div class="container">
+    <div>
+      <h3>Footnotes.</h3>
+      <p style="margin-top:12px;font-size:14px;color:#333;max-width:30ch">We publish the sources behind every claim. Read the papers. Bring us better ones.</p>
+    </div>
+    <ol>
+      <li><span>Clark K. et al. 24-week trial, hydrolyzed collagen, athletic joint pain.</span><a href="#">OPEN ↗</a></li>
+      <li><span>Bannai M., Kawai N. Glycine ingestion improves subjective sleep quality.</span><a href="#">OPEN ↗</a></li>
+      <li><span>Pickart L. et al. GHK-Cu and skin remodeling: a review.</span><a href="#">OPEN ↗</a></li>
+      <li><span>Park S. et al. Zinc-carnosine and gastric mucosal integrity.</span><a href="#">OPEN ↗</a></li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============ FOUNDER NOTE ============ -->
+<section class="founder">
+  <div class="container">
+    <h2>A note from the two people making this.</h2>
+    <div>
+      <p>We started PEPT. because every peptide product we wanted to buy looked like it came from either a pharmacy or a pirate. We're not mad at the pharmacy aesthetic — we just think a category this exciting deserves a brand you'd actually want on your counter.</p>
+      <p>We're launching with four SKUs we'd take ourselves, every day. Every ingredient is dosed at the level used in the study we cite. Every batch gets a COA that we publish publicly before we ship. We don't sell proprietary blends and we never will.</p>
+      <p>If that sounds like your kind of brand, get on the list below. We'll email you once when the first batch opens, and then we'll leave you alone.</p>
+      <div class="sig">— L. + Co-founder</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAITLIST ============ -->
+<section id="waitlist" class="waitlist">
+  <div class="container">
+    <div>
+      <h2>Get on the list.</h2>
+      <p>First 500 names get 20% off Batch 0042 and a folded zine we're printing about the peptide landscape in 2026. One email. No drip. No upsell.</p>
+    </div>
+    <form class="form" onsubmit="event.preventDefault()">
+      <label>Your best email</label>
+      <input type="email" placeholder="you@domain.com" required>
+      <button class="btn primary" type="submit">RESERVE MY SPOT →</button>
+      <div class="fine">By joining you agree to get one (1) launch email from us. That's it.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>Questions we get a lot.</h2>
+      <div class="meta">
+        <span class="mono">/SECTION · 05</span>
+        <div class="count">FAQ</div>
+      </div>
+    </div>
+    <details>
+      <summary>Wait, are these the "research use only" peptides?</summary>
+      <p>No. Everything PEPT. sells is a legal, DSHEA-compliant dietary supplement or cosmetic. We don't touch research-use injectables. We think the category is way more interesting when it's actually on the shelf.</p>
+    </details>
+    <details>
+      <summary>Is this going to replace my current supplement stack?</summary>
+      <p>Probably not — and we don't want it to. Think of PEPT. as four specific, well-dosed additions, not a total-replacement multivitamin. If you already take creatine and magnesium, keep taking them.</p>
+    </details>
+    <details>
+      <summary>Why no Amazon?</summary>
+      <p>Because we want to control quality, story, and price. When the third batch ships, we'll reassess.</p>
+    </details>
+    <details>
+      <summary>What's in Batch 0042?</summary>
+      <p>Recovery and Sleep first. Gut and Skin ship two weeks later. Everything is third-party tested and the COAs will live on each product page before the batch even opens.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="container">
+    <div>
+      <div class="big">PEPT<span class="dot"></span></div>
+      <p class="mono" style="margin-top:20px">PEPTIDES, DIALED IN.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul><li>Recovery</li><li>Sleep</li><li>Gut</li><li>Skin</li><li>The Full Stack</li></ul>
+    </div>
+    <div>
+      <h4>Science</h4>
+      <ul><li>Footnotes</li><li>COAs</li><li>Ingredients</li><li>Journal</li></ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul><li>About</li><li>Contact</li><li>Press</li><li>Wholesale</li></ul>
+    </div>
+    <div class="legal" style="grid-column:1/-1">
+      <span>© 2026 PEPT. INC · MADE IN UT</span>
+      <span>PRIVACY · TERMS · SHIPPING</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PEPT. wordmark — v1
+  Geometry:
+    - All strokes drawn as filled paths (no stroke), so it scales cleanly.
+    - Uppercase P-E-P-T + terminal period.
+    - Tight negative tracking baked into glyph spacing.
+    - Cap height: 700u. Stem width: 120u. Bowl radius: 180u.
+    - Period: 120u square (matches stem width).
+    - Designed on a 1600×800 viewBox with 50u side padding.
+    - Single color: currentColor, so CSS `color:` or SVG `fill` on the <svg> wins.
+    - Hand this to a designer as a starting point — they'll want to refine the
+      P bowl curvature with a real type tool (this is geometric, not optical).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" role="img" aria-label="PEPT.">
+  <title>PEPT.</title>
+  <desc>PEPT. wordmark — four uppercase letters plus terminal period, tight geometric grotesk.</desc>
+
+  <g fill="currentColor" fill-rule="evenodd">
+
+    <!-- ====== P #1 ======
+         Origin: x=50, y=50. Width=300, Height=700.
+         Stem: 120 wide, full height.
+         Bowl: extends from top to y=380; outer edge at x=350; inner cutout leaves a 60u wall. -->
+    <path d="
+      M 50 50
+      H 230
+      C 296 50  350 104  350 170
+      V 260
+      C 350 326  296 380  230 380
+      H 170
+      V 750
+      H 50
+      Z
+      M 170 170
+      V 260
+      H 220
+      C 242 260  260 242  260 220
+      V 210
+      C 260 188  242 170  220 170
+      Z
+    "/>
+
+    <!-- ====== E ======
+         Origin x=410. Width=300. Three bars (top, middle, bottom) + left stem. -->
+    <path d="
+      M 410 50
+      H 710
+      V 170
+      H 530
+      V 335
+      H 690
+      V 445
+      H 530
+      V 630
+      H 710
+      V 750
+      H 410
+      Z
+    "/>
+
+    <!-- ====== P #2 ======
+         Origin x=770. Identical geometry to P#1. -->
+    <path d="
+      M 770 50
+      H 950
+      C 1016 50  1070 104  1070 170
+      V 260
+      C 1070 326  1016 380  950 380
+      H 890
+      V 750
+      H 770
+      Z
+      M 890 170
+      V 260
+      H 940
+      C 962 260  980 242  980 220
+      V 210
+      C 980 188  962 170  940 170
+      Z
+    "/>
+
+    <!-- ====== T ======
+         Origin x=1120. Width=340. Crossbar 120u tall, stem 120u wide centered. -->
+    <path d="
+      M 1120 50
+      H 1460
+      V 170
+      H 1350
+      V 750
+      H 1230
+      V 170
+      H 1120
+      Z
+    "/>
+
+    <!-- ====== Period ======
+         120×120 square baseline-aligned, sits after the T.
+         Placed at x=1480..1550 roughly; sitting on baseline at y=750. -->
+    <rect x="1480" y="630" width="120" height="120"/>
+
+  </g>
+</svg>
